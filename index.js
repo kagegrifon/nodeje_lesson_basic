@@ -1,7 +1,7 @@
 const http = require("http");
 
 const hostname = "localhost";
-const port = 1234;
+const port = process.env.PORT;
 
 const server = http.createServer(function (req, res) {});
 
