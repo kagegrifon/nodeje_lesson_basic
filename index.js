@@ -1,4 +1,6 @@
 const http = require("http");
+const file = require("fs/promises");
+const path = require("path");
 
 const hostname = "localhost";
 const port = process.env.PORT;
@@ -17,6 +19,13 @@ const server = http.createServer(function (req, res) {
 
   //   res.writeHead(404, { "Content-Type": "application/json" });
   //   res.end("{ someValue: 1}");
+
+  const webSitePath = path.join(__dirname, "public", "home.html");
+
+  const data = file.readFile(webSitePath).then((data) => {
+    res.writeHead(200, { "Content-Type": "text/html" });
+    res.end(data);
+  });
 });
 
 server.listen(port, hostname, () => {
