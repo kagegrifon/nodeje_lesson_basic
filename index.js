@@ -1,10 +1,12 @@
-const http = require("http");
-const file = require("fs/promises");
-const path = require("path");
+import http from "http";
+import file from "fs/promises";
+import path from "path";
+import url from "url";
 
 const hostname = "localhost";
 const port = process.env.PORT;
-
+const __filename = url.fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const server = http.createServer(function (req, res) {
   const { method, url } = req;
   // отправляем запросы с постмана и смотрим что получилось
