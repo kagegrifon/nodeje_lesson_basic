@@ -22,7 +22,25 @@ const server = http.createServer(async function (req, res) {
   //   res.writeHead(404, { "Content-Type": "application/json" });
   //   res.end("{ someValue: 1}");
 
-  const webSitePath = path.join(__dirname, "public", "home.html");
+  if (method !== "GET") {
+    res.writeHead(400, { "Content-Type": "text/plain" });
+    res.end("Unsupported method");
+    return;
+  }
+
+  let webSitePath;
+
+  if (url === "/") {
+    webSitePath = path.join(__dirname, "public", "home.html");
+  } else if (url === "/about") {
+    webSitePath = path.join(__dirname, "public", "about.html");
+  }
+
+  if (!webSitePath) {
+    res.writeHead(404, { "Content-Type": "text/plain" });
+    res.end("Not found page");
+    return;
+  }
 
   const data = await file.readFile(webSitePath);
   res.writeHead(200, { "Content-Type": "text/html" });
